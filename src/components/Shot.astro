@@ -1,0 +1,16 @@
+---
+import { getImage } from 'astro:assets';
+import Pic from './Pic.astro';
+import { niches, type Work } from '../data/works';
+
+interface Props { work: Work; sizes: string; heading?: 'h2' | 'h3'; priority?: boolean; }
+const { work, sizes, heading: Heading = 'h3', priority } = Astro.props;
+const rest = await Promise.all(work.versions.slice(1).map((src) => getImage({ src, width: 1280, format: 'webp', quality: 76 })));
+---
+<a class="shot" href={`/work/${work.slug}`} data-shot data-versions={rest.length ? JSON.stringify(rest.map((r) => r.src)) : undefined}>
+  <span class="frame"><Pic src={work.image} alt={work.alt} sizes={sizes} {...(priority && { loading: 'eager', fetchpriority: 'high' })} /></span>
+  <span class="cap">
+    <Heading>{work.title}</Heading>
+    <span>{niches[work.niche]}{rest.length > 0 && `, ${rest.length + 1} versions`}</span>
+  </span>
+</a>

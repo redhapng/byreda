@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import { works, niches } from '../../data/works';
+---
+<Base title="All work, Reda" description={`${works.length} YouTube thumbnail projects by Reda: podcasts, documentaries, self-improvement, finance, technology, gaming and entertainment.`}>
+  <section class="archive">
+    <h1>All work</h1>
+    <form class="controls">
+      <label class="sizer"><span>Phone size</span><input type="range" min="0" max="100" step="any" value="40" aria-label="Thumbnail size" /><span>Full size</span></label>
+      <label class="pick">Show <select name="niche"><option value="">everything</option>{Object.entries(niches).map(([id, name]) => <option value={id}>{name}</option>)}</select></label>
+      <p role="status" class="small">{works.length} projects</p>
+    </form>
+    <ul class="sheet">
+      {works.map((w, i) => <li data-niche={w.niche}><Shot work={w} sizes="(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" heading="h2" priority={i === 0} /></li>)}
+    </ul>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.controls')!;
+  const sheet = document.querySelector<HTMLElement>('.sheet')!;
+  const range = form.querySelector<HTMLInputElement>('input')!;
+  const select = form.querySelector('select')!;
+  const status = form.querySelector('[role=status]')!;
+  const items = [...sheet.querySelectorAll<HTMLElement>('li')];
+
+  const PHONE = 168; // YouTube's sidebar thumbnail width
+  const CURVE = 1.5; // gives the small sizes more of the slider
+  let touched = false;
+  const width = () => Math.floor(0.01 + PHONE + (Math.max(PHONE, sheet.clientWidth) - PHONE) * (Number(range.value) / 100) ** CURVE);
+  // Until someone moves the slider, use whole columns: three, two or one.
+  function fit() {
+    const all = sheet.clientWidth - 1; // clientWidth is rounded, so stay under it
+    const columns = all >= 1000 ? 3 : all >= 600 ? 2 : 1;
+    const w = Math.floor((all - 7 * (columns - 1)) / columns);
+    range.value = String(100 * ((w - PHONE) / (all - PHONE)) ** (1 / CURVE));
+  }
+  function resize() {
+    if (!touched) fit();
+    const w = width();
+    sheet.style.setProperty('--size', `${w}px`);
+    sheet.classList.toggle('tiny', w < 240);
+    range.setAttribute('aria-valuetext', `${w} pixels wide`);
+  }
+  // Fetch sharper files only once the slider rests.
+  function sharpen() {
+    const w = width();
+    sheet.querySelectorAll<HTMLImageElement | HTMLSourceElement>('.frame [sizes]').forEach((el) => (el.sizes = `${w}px`));
+  }
+  function filter() {
+    const n = select.value;
+    items.forEach((li) => (li.hidden = !!n && li.dataset.niche !== n));
+    status.textContent = `${items.filter((li) => !li.hidden).length} projects`;
+  }
+  const wanted = new URLSearchParams(location.search).get('niche');
+  if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+
+  range.addEventListener('input', () => { touched = true; resize(); });
+  range.addEventListener('change', sharpen);
+  addEventListener('resize', resize);
+  select.addEventListener('change', () => {
+    filter();
+    history.replaceState(null, '', select.value ? `?niche=${select.value}` : location.pathname);
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  resize();
+  filter();
+</script>

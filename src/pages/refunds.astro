@@ -1,0 +1,15 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fact from '../components/Fact.astro';
+import { site } from '../data/site';
+---
+<Legal title="Refunds" description="How cancellations and refunds work for thumbnail orders.">
+  <p>This website takes no payments, so nothing can be charged here by accident. Refunds concern work we have agreed on directly.</p>
+  <h2>If you cancel</h2>
+  <p><Fact of="refund" missing="refund at each stage: before work starts, after the concept, after delivery" />.</p>
+  <h2>If something is wrong</h2>
+  <p>Use the revisions in your package first. If the thumbnail does not match what we agreed in writing, tell me what is off and I will look at it.</p>
+  <h2>How to ask</h2>
+  <p><a href={`mailto:${site.email}?subject=Refund%20request`}>Email me</a> with the project name and the reason.</p>
+  <p>Rights that consumer law gives you remain unaffected.</p>
+</Legal>

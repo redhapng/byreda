@@ -1,0 +1,25 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fact from '../components/Fact.astro';
+import { packages, site } from '../data/site';
+---
+<Legal title="Terms" description="The terms for ordering a thumbnail from Reda and for using this site.">
+  <p>These terms cover this website and design work ordered from Reda (<Fact of="name" missing="legal name" />), Morocco.</p>
+  <h2>Ordering</h2>
+  <p>Sending a message is not an order and commits you to nothing. Work starts once we have agreed in writing, by email or chat, on what you need, the price and the delivery date.</p>
+  <h2>Prices</h2>
+  <ul>{packages.map((p) => <li>{p.name}, {p.price}: {p.items.join(', ').toLowerCase()}</li>)}</ul>
+  <p>Prices are in US dollars. The price we agree on is the price you pay. Extra work is quoted before it begins.</p>
+  <h2>Payment</h2>
+  <p>This website takes no payments. <Fact of="payment" missing="payment method and schedule" />.</p>
+  <h2>Your material</h2>
+  <p>You confirm that you have the right to use the photos, footage, logos and names you send me, and that the people shown may appear in the thumbnail.</p>
+  <h2>Rights to the design</h2>
+  <p><Fact of="rights" missing="usage rights, when they transfer, source files, and whether the work may appear in this portfolio" />.</p>
+  <h2>Results</h2>
+  <p>I design for attention and clarity, but I cannot promise a click-through rate, a number of views or income.</p>
+  <h2>Work shown on this site</h2>
+  <p>Seeing a person, channel, game or brand in a thumbnail here does not mean they endorse me or this site. Names and logos belong to their owners. The thumbnails may not be copied or reused without permission. If you believe something should not be shown, <a href={`mailto:${site.email}?subject=Portfolio%20image`}>write to me</a>.</p>
+  <h2>Law</h2>
+  <p><Fact of="law" missing="governing law and courts" />. Consumer rights that apply in your country remain unaffected.</p>
+</Legal>

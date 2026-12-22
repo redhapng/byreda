@@ -1,0 +1,26 @@
+---
+import Pic from './Pic.astro';
+import type { Work } from '../data/works';
+
+interface Props { work: Work; sizes: string; priority?: boolean; }
+const { work, sizes, priority } = Astro.props;
+---
+<!-- Radio buttons do the switching, so it works from the keyboard and without JavaScript. -->
+<div class="versions">
+  <div class="stage" data-hero-shot>
+    {work.versions.map((src, i) => (
+      <Pic src={src} alt={i ? `${work.title}, version ${i + 1}` : work.alt} sizes={sizes} {...(priority && !i && { loading: 'eager', fetchpriority: 'high' })} />
+    ))}
+  </div>
+  {work.versions.length > 1 && (
+    <fieldset>
+      <legend>{work.versions.length} versions of this thumbnail</legend>
+      {work.versions.map((src, i) => (
+        <label>
+          <input type="radio" name={`version-${work.slug}`} checked={i === 0} />
+          <Pic src={src} alt={`Version ${i + 1}`} />
+        </label>
+      ))}
+    </fieldset>
+  )}
+</div>

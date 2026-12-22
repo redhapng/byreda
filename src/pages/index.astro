@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Shot from '../components/Shot.astro';
+import Versions from '../components/Versions.astro';
+import Contact from '../components/Contact.astro';
+import { work, works, niches, type Niche } from '../data/works';
+import { packages, site } from '../data/site';
+
+const lead = work('teapot');
+const feed = ['minecraft-hardcore', 'two-burgers', 'nice-guys', 'ghost-of-tsushima'].map(work);
+const study = work('who-he-really-is');
+
+// The layout is composed by hand: each entry names its place in `.wall` (see global.css).
+const wall = [
+  { slug: 'gaslighting', place: 'a', sizes: '(min-width: 800px) 66vw, 100vw' },
+  { slug: 'the-matrix', place: 'b', sizes: '(min-width: 800px) 33vw, 60vw' },
+  { slug: 'is-anyone-there', place: 'c', sizes: '(min-width: 800px) 42vw, 80vw' },
+  { slug: 'the-art-of-becoming', place: 'd', sizes: '(min-width: 800px) 50vw, 100vw' },
+  { slug: 'ghost-of-tsushima', place: 'e', sizes: '(min-width: 800px) 83vw, 100vw' },
+  { slug: 'ten-million', place: 'f', sizes: '(min-width: 800px) 33vw, 70vw' },
+  { slug: 'live-reaction', place: 'g', sizes: '(min-width: 800px) 58vw, 100vw' },
+  { slug: 'kitchen-chaos', place: 'h', sizes: '(min-width: 800px) 50vw, 100vw' },
+  { slug: 'abandoned-m5', place: 'i', sizes: '(min-width: 800px) 33vw, 70vw' },
+];
+
+const services: { niche: Niche; example: string; text: string }[] = [
+  { niche: 'podcasts', example: 'saad-lamjarred', text: 'Two faces and one quote worth stopping for.' },
+  { niche: 'documentaries', example: 'ynw-melly', text: 'The whole case on one board, with a question in the middle.' },
+  { niche: 'self-improvement', example: 'strong-mind', text: 'An inner struggle turned into something you can see.' },
+  { niche: 'finance', example: 'channel-growth', text: 'Numbers with a human reaction next to them.' },
+  { niche: 'technology', example: 'ai-is-taking-over', text: 'The product, and why anyone should care.' },
+  { niche: 'gaming', example: 'minecraft-hardcore', text: 'The creator placed inside the game’s own light.' },
+];
+---
+<Base
+  title="Reda, YouTube thumbnail designer"
+  description="Reda designs YouTube thumbnails for podcasts, documentaries, self-improvement, finance, technology and gaming, in English and Arabic. Based in Morocco."
+  schema={{ '@type': 'Person', name: site.name, jobTitle: 'YouTube thumbnail designer', url: site.url, email: site.email, sameAs: [site.instagram, site.x], homeLocation: { '@type': 'Country', name: 'Morocco' } }}
+>
+  <section class="hero">
+    <div class="stick">
+      <div class="say">
+        <h1>People judge your video <span class="slot"><Pic src={lead.image} alt="" loading="eager" /></span> at this size.</h1>
+        <div class="who">
+          <p>I’m Reda, a thumbnail designer in Morocco. I fit the whole story into the small picture, so it still holds when it’s big.</p>
+          <p class="go"><a class="button" href="/work">See the work</a> <a href="#contact">Start a project</a></p>
+        </div>
+      </div>
+      <a class="grow" href={`/work/${lead.slug}`} data-shot>
+        <span class="frame">
+          <Pic src={lead.image} alt={lead.alt} sizes="100vw" loading="eager" fetchpriority="high" />
+          {feed.map((w) => <Pic src={w.image} alt="" loading="eager" class="flick" />)}
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="selected">
+    <h2>Selected work</h2>
+    <div class="wall">
+      {wall.map(({ slug, place, sizes }) => <div class={`at-${place}`}><Shot work={work(slug)} sizes={sizes} /></div>)}
+    </div>
+    <p class="more"><a class="button" href="/work">See all {works.length} projects</a></p>
+  </section>
+
+  <section class="study">
+    <div class="intro">
+      <h2>One video, six answers</h2>
+      <p>The first idea is rarely the only one worth seeing. For this iShowSpeed documentary I designed six: is he a case to solve, a man with a mask, or a saint? Pick one and see how the story changes.</p>
+    </div>
+    <Versions work={study} sizes="(min-width: 1100px) 75vw, 100vw" />
+  </section>
+
+  <section id="services" class="services">
+    <h2>What I design for</h2>
+    <ul>
+      {services.map(({ niche, example, text }) => (
+        <li>
+          <a href={`/work?niche=${niche}`}>
+            <span class="niche">{niches[niche]}</span>
+            <span class="text">{text}</span>
+            <Pic src={work(example).image} alt="" sizes="336px" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p>I also make thumbnails for food, vlogs and challenges, with lettering in English and Arabic.</p>
+  </section>
+
+  <section class="terms">
+    <div>
+      <h2>How it goes</h2>
+      <ol>
+        <li><h3>Brief</h3><p>You send the title, the idea, references and any photos or footage.</p></li>
+        <li><h3>Concept</h3><p>I choose a direction based on the hook and the viewer you want.</p></li>
+        <li><h3>Design</h3><p>I build it: cutouts, light, grading, lettering. Then I check it at phone size.</p></li>
+        <li><h3>Delivery</h3><p>You get the final file, plus the revisions in your package. 24-hour delivery is available.</p></li>
+      </ol>
+    </div>
+    <div id="prices">
+      <h2>What it costs</h2>
+      <ul class="prices">
+        {packages.map((p) => (
+          <li>
+            <h3>{p.name}</h3>
+            <p class="price">{p.price}</p>
+            <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <p class="small">Prices are in US dollars. We agree on the final price before any work starts. See <a href="/terms">terms</a> and <a href="/refunds">refunds</a>.</p>
+    </div>
+  </section>
+
+  <Contact />
+</Base>
+<script>
+  import '../scripts/hero';
+</script>

@@ -1,0 +1,42 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Shot from '../../components/Shot.astro';
+import Versions from '../../components/Versions.astro';
+import { works, niches, type Work } from '../../data/works';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return works.map((work, i) => ({ params: { slug: work.slug }, props: { work, next: works[(i + 1) % works.length] } }));
+}
+const { work, next } = Astro.props as { work: Work; next: Work };
+const full = await getImage({ src: work.image, width: 1200, format: 'jpg' });
+---
+<Base
+  title={`${work.title}, thumbnail by Reda`}
+  description={`${work.note} A ${niches[work.niche].toLowerCase()} thumbnail by Reda.`}
+  image={work.image}
+  imageAlt={work.alt}
+  tint={work.tint}
+  schema={{ '@type': 'VisualArtwork', name: work.title, artform: 'YouTube thumbnail', description: work.alt, image: new URL(full.src, site.url).href, creator: { '@type': 'Person', name: site.name, url: site.url } }}
+>
+  <article class="project">
+    <Versions work={work} sizes="(min-width: 1100px) 88vw, 100vw" priority />
+    <div class="about">
+      <h1>{work.title}</h1>
+      <div>
+        <p class="note">{work.note}</p>
+        <p><a href={`/work?niche=${work.niche}`}>{niches[work.niche]}</a></p>
+      </div>
+      <figure>
+        <Pic src={work.image} alt="" />
+        <figcaption>On a phone</figcaption>
+      </figure>
+    </div>
+  </article>
+  <aside class="next" aria-label="Next project">
+    <p>Next</p>
+    <Shot work={next} sizes="(min-width: 800px) 40vw, 100vw" heading="h2" />
+  </aside>
+</Base>

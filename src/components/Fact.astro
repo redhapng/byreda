@@ -1,0 +1,7 @@
+---
+// Prints a legal fact from data/site.ts, or a visible placeholder until Reda supplies it.
+import { legal } from '../data/site';
+interface Props { of: keyof typeof legal; missing: string; }
+const { of, missing } = Astro.props;
+---
+{legal[of] ?? <mark>[To be completed: {missing}]</mark>}

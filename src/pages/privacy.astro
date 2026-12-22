@@ -1,0 +1,50 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fact from '../components/Fact.astro';
+import { site } from '../data/site';
+const request = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+---
+<Legal title="Privacy" description="What this site collects when you write to Reda, why, who handles it and how to have it deleted.">
+  <p>If you only look around, this site collects nothing about you beyond the technical logs any web host needs. If you send a message, I receive what you typed and use it to answer you.</p>
+
+  <h2>Who is responsible</h2>
+  <p>Reda, thumbnail designer in Morocco. Full name or business name: <Fact of="name" missing="legal name" />. Address: <Fact of="address" missing="postal address" />. Privacy contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <p>CNDP declaration under Moroccan Law 09-08: <Fact of="cndp" missing="CNDP reference" />.</p>
+
+  <h2>What I collect and why</h2>
+  <table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Name, email, what you need, your message, and a budget if you choose to give one</td><td>To answer your inquiry and prepare a proposal</td><td>Steps you asked for before a possible contract</td></tr>
+      <tr><td>IP address, when you send the form</td><td>To limit spam. The form keeps it in temporary memory only</td><td>Legitimate interest in keeping the form usable</td></tr>
+      <tr><td>Standard server logs</td><td>Security and operation of the site, kept by the hosting provider</td><td>Legitimate interest in running a secure site</td></tr>
+    </tbody>
+  </table>
+  <p>I do not sell data, build profiles, send newsletters or make automated decisions about you. Please leave sensitive personal information out of your message.</p>
+
+  <h2>What happens to a message</h2>
+  <p>The site checks the form, then passes it on as an email. The site itself has no database and keeps no copy.</p>
+
+  <h2>Who else handles it</h2>
+  <ul>
+    <li><a href="https://www.netlify.com/privacy/">Netlify</a> hosts the site and runs the form.</li>
+    <li><a href="https://resend.com/legal/privacy-policy">Resend</a> delivers the message to my inbox.</li>
+    <li><a href="https://policies.google.com/privacy">Google</a> provides that inbox (Gmail).</li>
+  </ul>
+  <p>These companies may process data outside Morocco and the European Economic Area, including in the United States. If you write to me on WhatsApp, Instagram or X, their own privacy policies apply there.</p>
+
+  <h2>How long I keep it</h2>
+  <p><Fact of="retention" missing="how long inquiries are kept" />. You can ask me to delete your messages sooner.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask for a copy of your data, have it corrected or deleted, or object to its use. If the GDPR applies to you, you can also ask for restriction or a portable copy. It costs nothing. I may ask you to write from the address you used, so that nobody else can request your data.</p>
+  <ul>
+    <li><a href={request('Data deletion request')}>Ask for deletion by email</a></li>
+    <li><a href={request('Data access request')}>Ask for a copy by email</a></li>
+    <li><a href={request('Data correction request')}>Ask for a correction by email</a></li>
+  </ul>
+  <p>You can also complain to the Moroccan data protection authority, the <a href="https://www.cndp.ma">CNDP</a>, or to the authority in your own country.</p>
+
+  <h2>Children</h2>
+  <p>This site offers a professional service and is not aimed at children. If you are a minor, ask a parent or guardian to write to me. If a child has sent me personal data, tell me and I will delete it.</p>
+</Legal>

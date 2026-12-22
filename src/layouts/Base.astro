@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import anybody from '@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2?url';
+import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../data/site';
+import { work, inkOn } from '../data/works';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  tint?: string;
+  noindex?: boolean;
+  schema?: object;
+}
+const lead = work('teapot');
+const { title, description, image = lead.image, imageAlt = lead.alt, tint, noindex, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/', Astro.site).href;
+const og = await getImage({ src: image, width: 1200, format: 'jpg' });
+const at = (path: string) => (Astro.url.pathname.replace('.html', '') === path ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en" style={tint && `--ground:${tint};--ink:${inkOn(tint)};--soft:${inkOn(tint)}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content={tint ?? '#c6c8ca'} />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={anybody} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={hanken} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content={String(og.attributes.height)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="mark" href="/" aria-label="Reda, home">
+        <svg viewBox="160 122 212 255" aria-hidden="true"><path fill-rule="evenodd" d="M160 122h108c57 0 91 30 91 82 0 38-22 65-59 74l72 99h-57l-64-93h-45v93h-46zm46 43v79h59c31 0 48-14 48-40s-17-39-48-39z" /></svg>
+      </a>
+      <!-- Sits where YouTube puts the timestamp. The line under it fills as the page scrolls. -->
+      <nav class="chip" aria-label="Main">
+        <a href="/work" aria-current={at('/work')}>Work</a>
+        <a href="/#services">Services</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>Reda, thumbnail designer, Morocco</p>
+      <ul>
+        <li><a href={site.instagram}>Instagram</a></li>
+        <li><a href={site.x}>X</a></li>
+        <li><a href={site.whatsapp}>WhatsApp</a></li>
+        <li><a href={`mailto:${site.email}`}>Email</a></li>
+      </ul>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/cookies">Cookies</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/refunds">Refunds</a></li>
+      </ul>
+    </footer>
+    <script>
+      import '../scripts/shots';
+    </script>
+  </body>
+</html>
