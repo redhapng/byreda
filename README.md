@@ -16,7 +16,7 @@ npm run build    # type check and production build into dist/
 | Projects, titles, notes, order | `src/data/works.ts` |
 | Add a thumbnail | Save it 1920px wide as `src/assets/work/<slug>-1.webp` (`-2`, `-3` for versions; JPG sources need converting), then add a line in `works.ts` |
 | Prices, contact links, **missing legal details** | `src/data/site.ts` |
-| Home page layout | `src/pages/index.astro` and `.wall` in `src/styles/global.css` |
+| Home page layout | `src/pages/index.astro`, styles in `src/styles/global.css` |
 | Contact form rules | `src/data/inquiry.ts` |
 | Content Security Policy | `src/layouts/Base.astro` |
 

@@ -4,64 +4,65 @@ import Pic from '../components/Pic.astro';
 import Shot from '../components/Shot.astro';
 import Versions from '../components/Versions.astro';
 import Contact from '../components/Contact.astro';
-import { work, works, niches, type Niche } from '../data/works';
+import { inkOn, work, works, niches, type Niche } from '../data/works';
 import { packages, site } from '../data/site';
 
-const lead = work('teapot');
-const feed = ['minecraft-hardcore', 'two-burgers', 'nice-guys', 'ghost-of-tsushima'].map(work);
+const rows = [0, 1, 2].map((r) => works.filter((_, i) => i % 3 === r));
 const study = work('who-he-really-is');
 
-// The layout is composed by hand: each entry names its place in `.wall` (see global.css).
-const wall = [
-  { slug: 'gaslighting', place: 'a', sizes: '(min-width: 800px) 66vw, 100vw' },
-  { slug: 'the-matrix', place: 'b', sizes: '(min-width: 800px) 33vw, 60vw' },
-  { slug: 'is-anyone-there', place: 'c', sizes: '(min-width: 800px) 42vw, 80vw' },
-  { slug: 'the-art-of-becoming', place: 'd', sizes: '(min-width: 800px) 50vw, 100vw' },
-  { slug: 'ghost-of-tsushima', place: 'e', sizes: '(min-width: 800px) 83vw, 100vw' },
-  { slug: 'ten-million', place: 'f', sizes: '(min-width: 800px) 33vw, 70vw' },
-  { slug: 'live-reaction', place: 'g', sizes: '(min-width: 800px) 58vw, 100vw' },
-  { slug: 'kitchen-chaos', place: 'h', sizes: '(min-width: 800px) 50vw, 100vw' },
-  { slug: 'abandoned-m5', place: 'i', sizes: '(min-width: 800px) 33vw, 70vw' },
+const services: { niche: Niche; color: string; fan: string[]; text: string }[] = [
+  { niche: 'podcasts', color: '#ff3b2f', fan: ['the-matrix', 'saad-lamjarred'], text: 'Two faces and one quote worth stopping for.' },
+  { niche: 'documentaries', color: '#7b3ff2', fan: ['ynw-melly', 'the-art-of-becoming', 'who-he-really-is'], text: 'The whole case in one frame, with a question in the middle.' },
+  { niche: 'self-improvement', color: '#ff9417', fan: ['nice-guys', 'gaslighting', 'strong-mind'], text: 'An inner struggle turned into something you can see.' },
+  { niche: 'finance', color: '#14c964', fan: ['one-dm', 'channel-growth', 'ten-million'], text: 'Numbers with a human reaction next to them.' },
+  { niche: 'technology', color: '#1f6bff', fan: ['gaming-box', 'ps5-memory', 'ai-is-taking-over'], text: 'The product, and why anyone should care.' },
+  { niche: 'gaming', color: '#ff5cad', fan: ['minecraft-hardcore', 'live-reaction', 'ghost-of-tsushima'], text: 'The creator placed inside the game’s own light.' },
 ];
-
-const services: { niche: Niche; example: string; text: string }[] = [
-  { niche: 'podcasts', example: 'saad-lamjarred', text: 'Two faces and one quote worth stopping for.' },
-  { niche: 'documentaries', example: 'ynw-melly', text: 'The whole case on one board, with a question in the middle.' },
-  { niche: 'self-improvement', example: 'strong-mind', text: 'An inner struggle turned into something you can see.' },
-  { niche: 'finance', example: 'channel-growth', text: 'Numbers with a human reaction next to them.' },
-  { niche: 'technology', example: 'ai-is-taking-over', text: 'The product, and why anyone should care.' },
-  { niche: 'gaming', example: 'minecraft-hardcore', text: 'The creator placed inside the game’s own light.' },
-];
+const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
 ---
 <Base
   title="Reda, YouTube thumbnail designer"
   description="Reda designs YouTube thumbnails for podcasts, documentaries, self-improvement, finance, technology and gaming, in English and Arabic. Based in Morocco."
   schema={{ '@type': 'Person', name: site.name, jobTitle: 'YouTube thumbnail designer', url: site.url, email: site.email, sameAs: [site.instagram, site.x], homeLocation: { '@type': 'Country', name: 'Morocco' } }}
 >
-  <section class="hero">
-    <div class="stick">
-      <div class="say">
-        <h1>People judge your video <span class="slot"><Pic src={lead.image} alt="" loading="eager" /></span> at this size.</h1>
-        <div class="who">
-          <p>I’m Reda, a thumbnail designer in Morocco. I fit the whole story into the small picture, so it still holds when it’s big.</p>
-          <p class="go"><a class="button" href="/work/">See the work</a> <a href="#contact">Start a project</a></p>
-        </div>
+  <!-- Black until you point at a thumbnail; then the whole block takes that thumbnail's colour. -->
+  <div class="show">
+    <section class="hero">
+      <h1 aria-label={headline.join(' ')}>{headline.map((w, i) => <span aria-hidden="true" style={`--i:${i}`}>{w} </span>)}</h1>
+      <div class="who">
+        <p>I’m Reda, a thumbnail designer in Morocco. I fit your whole story into one small picture.</p>
+        <p class="go"><a class="button" href="#contact">Start a project</a> <a href="/work/">See all {works.length} projects</a></p>
       </div>
-      <a class="grow" href={`/work/${lead.slug}`} data-shot>
-        <span class="frame">
-          <Pic src={lead.image} alt={lead.alt} sizes="100vw" loading="eager" fetchpriority="high" />
-          {feed.map((w) => <Pic src={w.image} alt="" loading="eager" class="flick" />)}
-        </span>
-      </a>
-    </div>
-  </section>
+    </section>
+    <section class="rows" aria-labelledby="work-title">
+      <h2 id="work-title" class="hush">Work</h2>
+      {rows.map((row) => (
+        <div class="row">
+          <ul>
+            {[false, true].map((clone) => row.map((w) => (
+              <li aria-hidden={clone ? 'true' : undefined}><Shot work={w} clone={clone} sizes="(min-width: 1000px) 400px, 260px" /></li>
+            )))}
+          </ul>
+        </div>
+      ))}
+      <button type="button" class="pause" aria-pressed="false" hidden>Pause motion</button>
+    </section>
+  </div>
 
-  <section class="selected">
-    <h2>Selected work</h2>
-    <div class="wall">
-      {wall.map(({ slug, place, sizes }) => <div class={`at-${place}`}><Shot work={work(slug)} sizes={sizes} /></div>)}
-    </div>
-    <p class="more"><a class="button" href="/work/">See all {works.length} projects</a></p>
+  <section id="services" class="services">
+    <h2>What I design for</h2>
+    <ul class="deck">
+      {services.map(({ niche, color, fan, text }) => (
+        <li style={`--c:${color};--on:${inkOn(color)}`}>
+          <a href={`/work/?niche=${niche}`}>
+            <span class="niche">{niches[niche]}</span>
+            <span class="fan">{fan.map((slug) => <Pic src={work(slug).image} alt="" sizes="(min-width: 1000px) 480px, 80vw" />)}</span>
+            <span class="text">{text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p>I also make thumbnails for food, vlogs and challenges, with lettering in English and Arabic.</p>
   </section>
 
   <section class="study">
@@ -70,22 +71,6 @@ const services: { niche: Niche; example: string; text: string }[] = [
       <p>The first idea is rarely the only one worth seeing. For this iShowSpeed documentary I designed six: is he a case to solve, a man with a mask, or a saint? Pick one and see how the story changes.</p>
     </div>
     <Versions work={study} sizes="(min-width: 1100px) 75vw, 100vw" />
-  </section>
-
-  <section id="services" class="services">
-    <h2>What I design for</h2>
-    <ul>
-      {services.map(({ niche, example, text }) => (
-        <li>
-          <a href={`/work/?niche=${niche}`}>
-            <span class="niche">{niches[niche]}</span>
-            <span class="text">{text}</span>
-            <Pic src={work(example).image} alt="" sizes="336px" />
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p>I also make thumbnails for food, vlogs and challenges, with lettering in English and Arabic.</p>
   </section>
 
   <section class="terms">
@@ -116,5 +101,5 @@ const services: { niche: Niche; example: string; text: string }[] = [
   <Contact />
 </Base>
 <script>
-  import '../scripts/hero';
+  import '../scripts/rows';
 </script>
