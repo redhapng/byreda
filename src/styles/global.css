@@ -42,7 +42,7 @@ section[id], div[id] { scroll-margin-top: 32px; }
 
 /* Header */
 .mark { position: absolute; z-index: 5; top: 12px; left: calc(var(--edge) - 12px); padding: 12px; }
-.mark svg { display: block; height: 30px; fill: currentColor; }
+.mark img { display: block; width: 52px; height: 52px; }
 .chip { position: fixed; z-index: 20; right: var(--edge); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; background: #000; color: #fff; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35); }
 .chip a { padding: 12px 14px; font-size: 1rem; font-weight: 600; line-height: 1.3; text-decoration: none; transition: background 0.15s; }
 .chip a:hover, .chip a[aria-current] { background: #3a3a3a; }
@@ -55,7 +55,6 @@ section[id], div[id] { scroll-margin-top: 32px; }
 
 /* Top of the home page: black, with the work already moving in the first screen */
 .show { --ground: #000; --ink: #fff; --soft: #c4c4c4; background: var(--ground); color: var(--ink); transition: background-color 0.45s, color 0.25s; padding-bottom: clamp(56px, 7vw, 104px); }
-body:has(.show) .mark { color: #fff; }
 .hero { display: grid; gap: clamp(20px, 2.4vw, 36px); padding: 84px var(--edge) clamp(32px, 4vw, 56px); }
 .hero h1 { font-size: clamp(2.9rem, min(9.8vw, 21svh), 12.5rem); line-height: 1.02; }
 .hero h1 span { display: inline-block; white-space: pre; transform-origin: 0 100%; }

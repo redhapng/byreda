@@ -21,9 +21,14 @@ const services: { niche: Niche; color: string; fan: string[]; text: string }[] =
 const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
 ---
 <Base
-  title="Reda, YouTube thumbnail designer"
+  title="Reda Art, YouTube thumbnail designer | byreda.art"
   description="Reda designs YouTube thumbnails for podcasts, documentaries, self-improvement, finance, technology and gaming, in English and Arabic. Based in Morocco."
-  schema={{ '@type': 'Person', name: site.name, jobTitle: 'YouTube thumbnail designer', url: site.url, email: site.email, sameAs: [site.instagram, site.x], homeLocation: { '@type': 'Country', name: 'Morocco' } }}
+  schema={{
+    '@graph': [
+      { '@type': 'WebSite', name: 'byreda.art', alternateName: ['Reda Art', 'By Reda'], url: `${site.url}/` },
+      { '@type': 'Person', name: site.name, alternateName: ['Reda Art', 'redapng'], jobTitle: 'YouTube thumbnail designer', url: `${site.url}/`, image: `${site.url}/logo.png`, email: site.email, sameAs: [site.instagram, site.x], homeLocation: { '@type': 'Country', name: 'Morocco' } },
+    ],
+  }}
 >
   <!-- Black until you point at a thumbnail; then the whole block takes that thumbnail's colour. -->
   <div class="show">

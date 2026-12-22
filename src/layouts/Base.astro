@@ -34,12 +34,12 @@ const at = (path: string) => (Astro.url.pathname.replace('.html', '') === path ?
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content={tint ?? '#c6c8ca'} />
-    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" as="font" type="font/woff2" href={anybody} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={hanken} crossorigin />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content="byreda.art" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -54,7 +54,7 @@ const at = (path: string) => (Astro.url.pathname.replace('.html', '') === path ?
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="mark" href="/" aria-label="Reda, home">
-        <svg viewBox="160 122 212 255" aria-hidden="true"><path fill-rule="evenodd" d="M160 122h108c57 0 91 30 91 82 0 38-22 65-59 74l72 99h-57l-64-93h-45v93h-46zm46 43v79h59c31 0 48-14 48-40s-17-39-48-39z" /></svg>
+        <img src="/logo.png" alt="" width="52" height="52" />
       </a>
       <!-- Sits where YouTube puts the timestamp. The line under it fills as the page scrolls. -->
       <nav class="chip" aria-label="Main">
@@ -65,7 +65,7 @@ const at = (path: string) => (Astro.url.pathname.replace('.html', '') === path ?
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <p>Reda, thumbnail designer, Morocco</p>
+      <p>byreda.art, the portfolio of Reda, thumbnail designer in Morocco</p>
       <ul>
         <li><a href={site.instagram}>Instagram</a></li>
         <li><a href={site.x}>X</a></li>
