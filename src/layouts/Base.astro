@@ -26,6 +26,9 @@ const at = (path: string) => (Astro.url.pathname.replace('.html', '') === path ?
 <html lang="en" style={tint && `--ground:${tint};--ink:${inkOn(tint)};--soft:${inkOn(tint)}`}>
   <head>
     <meta charset="utf-8" />
+    <!-- GitHub Pages cannot send security headers, so the policy lives here. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -55,7 +58,7 @@ const at = (path: string) => (Astro.url.pathname.replace('.html', '') === path ?
       </a>
       <!-- Sits where YouTube puts the timestamp. The line under it fills as the page scrolls. -->
       <nav class="chip" aria-label="Main">
-        <a href="/work" aria-current={at('/work')}>Work</a>
+        <a href="/work/" aria-current={at('/work/')}>Work</a>
         <a href="/#services">Services</a>
         <a href="/#contact">Contact</a>
       </nav>

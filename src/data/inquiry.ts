@@ -1,4 +1,3 @@
-// Shared by the form (browser) and the contact function (server), so both apply the same rules.
 export const projectTypes = ['One thumbnail', 'A pack of thumbnails', 'Feature design', 'Something else'];
 export const budgets = ['Under $50', '$50 to $200', '$200 to $500', 'More than $500'];
 
@@ -22,6 +21,12 @@ export function validate(input: Record<string, unknown>): { data: Inquiry; error
   if (!projectTypes.includes(data.type)) errors.type = 'Choose what you need.';
   if (data.budget && !budgets.includes(data.budget)) errors.budget = 'Choose a budget from the list, or leave it empty.';
   if (data.message.length < 20) errors.message = 'Tell me a little more: at least 20 characters.';
-  else if (data.message.length > 4000) errors.message = 'Keep it under 4,000 characters. You can send files later.';
+  else if (data.message.length > 1500) errors.message = 'Keep it under 1,500 characters. You can send files later.';
   return { data, errors };
 }
+
+/** GitHub Pages has no server, so the form hands the message to the visitor's own email app. */
+export const mailto = (to: string, d: Inquiry) =>
+  `mailto:${to}?subject=${encodeURIComponent(`New project: ${d.type}, from ${d.name}`)}&body=${encodeURIComponent(
+    `Name: ${d.name}\nEmail: ${d.email}\nNeeds: ${d.type}\nBudget: ${d.budget || 'not given'}\n\n${d.message}`.replace(/\n/g, '\r\n'),
+  )}`;

@@ -8,7 +8,7 @@ import { budgets, projectTypes } from '../data/inquiry';
     <p>A title and a rough idea are enough to start. I’ll reply by email with the direction I would take.</p>
     <p>Rather talk directly? <a href={site.whatsapp}>WhatsApp</a>, <a href={site.instagram}>Instagram</a> or <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
   </div>
-  <form action="/api/contact" method="post" novalidate>
+  <form data-to={site.email} novalidate>
     <noscript><p>This form needs JavaScript. The WhatsApp and email links work without it.</p></noscript>
     <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error" /><p class="error" id="name-error"></p></div>
     <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" required aria-describedby="email-error" /><p class="error" id="email-error"></p></div>
@@ -16,18 +16,16 @@ import { budgets, projectTypes } from '../data/inquiry';
       <select id="type" name="type" required aria-describedby="type-error"><option value="">Choose one</option>{projectTypes.map((t) => <option>{t}</option>)}</select><p class="error" id="type-error"></p></div>
     <div class="field"><label for="budget">Budget (optional)</label>
       <select id="budget" name="budget" aria-describedby="budget-error"><option value="">Not sure yet</option>{budgets.map((b) => <option>{b}</option>)}</select><p class="error" id="budget-error"></p></div>
-    <div class="field wide"><label for="message">The video: title, idea, links</label><textarea id="message" name="message" rows="6" maxlength="4000" required aria-describedby="message-error"></textarea><p class="error" id="message-error"></p></div>
-    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-    <p class="wide small">I use these details to answer you and nothing else. No newsletter, no tracking. <a href="/privacy">How your data is handled</a></p>
-    <div class="wide send"><button type="submit">Send message</button><p role="status"></p></div>
+    <div class="field wide"><label for="message">The video: title, idea, links</label><textarea id="message" name="message" rows="6" maxlength="1500" required aria-describedby="message-error"></textarea><p class="error" id="message-error"></p></div>
+    <p class="wide small">This opens your email app with the message ready to send. The website itself keeps nothing. <a href="/privacy">How your data is handled</a></p>
+    <div class="wide send"><button type="submit">Write the email</button><p role="status"></p></div>
   </form>
 </section>
 <script>
-  import { validate, type Errors } from '../data/inquiry';
+  import { mailto, validate, type Errors } from '../data/inquiry';
 
   const form = document.querySelector<HTMLFormElement>('.contact form')!;
   const status = form.querySelector<HTMLElement>('[role=status]')!;
-  const button = form.querySelector('button')!;
   const fields = ['name', 'email', 'type', 'budget', 'message'] as const;
   const values = () => Object.fromEntries(new FormData(form));
   const input = (f: string) => form.elements.namedItem(f) as HTMLInputElement;
@@ -48,30 +46,13 @@ import { budgets, projectTypes } from '../data/inquiry';
     if (input(f)?.getAttribute('aria-invalid')) mark(validate(values()).errors, f);
   });
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (button.getAttribute('aria-disabled')) return;
-    const { errors } = validate(values());
+    const { data, errors } = validate(values());
     status.textContent = '';
     mark(errors);
     if (Object.keys(errors).length) return;
-
-    button.setAttribute('aria-disabled', 'true');
-    button.textContent = 'Sending…';
-    try {
-      const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values()) });
-      const body = await res.json().catch(() => ({}));
-      if (res.ok) {
-        form.reset();
-        status.textContent = 'Message sent. I’ll reply to the email address you gave.';
-      } else {
-        if (body.errors) mark(body.errors);
-        status.textContent = body.error ?? 'Your message was not sent. Please use WhatsApp or email instead.';
-      }
-    } catch {
-      status.textContent = 'No connection, so your message was not sent. It is still here: check your internet and try again.';
-    }
-    button.removeAttribute('aria-disabled');
-    button.textContent = 'Send message';
+    location.href = mailto(form.dataset.to!, data);
+    status.textContent = `Your email app should now be open: press send there. Nothing opened? Write to ${form.dataset.to} or use WhatsApp.`;
   });
 </script>

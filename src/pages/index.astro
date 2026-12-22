@@ -44,7 +44,7 @@ const services: { niche: Niche; example: string; text: string }[] = [
         <h1>People judge your video <span class="slot"><Pic src={lead.image} alt="" loading="eager" /></span> at this size.</h1>
         <div class="who">
           <p>I’m Reda, a thumbnail designer in Morocco. I fit the whole story into the small picture, so it still holds when it’s big.</p>
-          <p class="go"><a class="button" href="/work">See the work</a> <a href="#contact">Start a project</a></p>
+          <p class="go"><a class="button" href="/work/">See the work</a> <a href="#contact">Start a project</a></p>
         </div>
       </div>
       <a class="grow" href={`/work/${lead.slug}`} data-shot>
@@ -61,7 +61,7 @@ const services: { niche: Niche; example: string; text: string }[] = [
     <div class="wall">
       {wall.map(({ slug, place, sizes }) => <div class={`at-${place}`}><Shot work={work(slug)} sizes={sizes} /></div>)}
     </div>
-    <p class="more"><a class="button" href="/work">See all {works.length} projects</a></p>
+    <p class="more"><a class="button" href="/work/">See all {works.length} projects</a></p>
   </section>
 
   <section class="study">
@@ -77,7 +77,7 @@ const services: { niche: Niche; example: string; text: string }[] = [
     <ul>
       {services.map(({ niche, example, text }) => (
         <li>
-          <a href={`/work?niche=${niche}`}>
+          <a href={`/work/?niche=${niche}`}>
             <span class="niche">{niches[niche]}</span>
             <span class="text">{text}</span>
             <Pic src={work(example).image} alt="" sizes="336px" />
