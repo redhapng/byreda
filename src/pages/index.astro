@@ -4,10 +4,10 @@ import Pic from '../components/Pic.astro';
 import Shot from '../components/Shot.astro';
 import Versions from '../components/Versions.astro';
 import Contact from '../components/Contact.astro';
-import { inkOn, work, works, niches, type Niche } from '../data/works';
+import { inkOn, latest, work, works, niches, type Niche } from '../data/works';
 import { packages, site } from '../data/site';
 
-const rows = [0, 1, 2].map((r) => works.filter((_, i) => i % 3 === r));
+const rows = [0, 1, 2].map((r) => works.slice(latest.length).filter((_, i) => i % 3 === r));
 const study = work('who-he-really-is');
 
 const services: { niche: Niche; color: string; fan: string[]; text: string }[] = [
@@ -53,6 +53,14 @@ const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
       <button type="button" class="pause" aria-pressed="false" hidden>Pause motion</button>
     </section>
   </div>
+
+  <section id="latest" class="latest">
+    <div class="intro">
+      <h2>Latest work</h2>
+      <p>Fresh off my desk this month.</p>
+    </div>
+    {latest.map((w) => <Shot work={w} sizes="(min-width: 900px) 56vw, 100vw" />)}
+  </section>
 
   <section id="services" class="services">
     <h2>What I design for</h2>

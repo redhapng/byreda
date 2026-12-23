@@ -15,6 +15,9 @@ const files = import.meta.glob<ImageMetadata>('../assets/work/*.webp', { eager: 
 
 /** To add a project: save `slug-1.webp` (then -2, -3 for versions) at 1920px wide in assets/work and add a line below. */
 const entries: [slug: string, title: string, niche: Niche, tint: string, alt: string, note: string][] = [
+  // Newest first: the first two lead the home page under "Latest work".
+  ['she-couldnt-quit', 'She Couldn’t Quit', 'podcasts', '#fbdf00', 'A woman in a white blazer and a man in black glasses face the camera, with the words She Couldn’t Quit between them', 'A concept for a JAKPA Stories episode. Two faces, a plain dark wall and three words, so the yellow one lands first.'],
+  ['eminem-lawsuit', 'Eminem Lawsuit', 'documentaries', '#c8102e', 'Eminem in a dark suit looks at the camera in an empty courtroom, above the words Eminem Lawsuit', 'A concept for a video about the case. The room explains the story, and red marks the one word that matters.'],
   ['teapot', 'The Teapot', 'entertainment', '#724b30', 'A man in white glasses pours glowing tea from an ornate gold teapot into a crystal cup', 'The pour is the hook. Everything else falls into the dark so the gold reads first and the stare reads second.'],
   ['gaslighting', 'Gaslighting', 'self-improvement', '#fcd000', 'A woman in black works two wooden puppets on strings in front of a red curtain, with the word Gaslighting behind her', 'One word and one metaphor. The puppets explain the title before anyone has read it.'],
   ['who-he-really-is', 'Who He Really Is', 'documentaries', '#704c33', 'iShowSpeed smiles in front of an evidence board while holding a blank white mask', 'Six directions for one documentary: evidence board, mask, polaroid, clean white and halo.'],
@@ -72,6 +75,8 @@ export const works = entries.map(([slug, title, niche, tint, alt, note]) => {
   return { slug, title, niche, tint, alt, note, versions, image: versions[0] };
 });
 export type Work = (typeof works)[number];
+
+export const latest = works.slice(0, 2);
 
 export const work = (slug: string): Work => {
   const found = works.find((w) => w.slug === slug);

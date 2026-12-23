@@ -134,6 +134,24 @@ section[id], div[id] { scroll-margin-top: 32px; }
   .study .versions { margin-right: calc(var(--edge) * -1); }
 }
 
+/* Latest work: two prints pinned up slightly crooked; they straighten when you reach for them */
+.latest { padding: var(--gap) var(--edge) 0; display: grid; gap: clamp(32px, 4vw, 64px); }
+.latest .intro { display: grid; gap: 14px; }
+.latest h2 { font-size: clamp(2.9rem, 8vw, 8rem); }
+.latest .frame { border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgb(0 0 0 / 0.32); transform: rotate(-1.6deg); }
+.latest .shot:last-child .frame { transform: rotate(1.8deg); }
+.latest .cap { padding-top: 22px; }
+.latest .shot:is(:hover, :focus-visible) .frame { transform: none; }
+@media (min-width: 900px) {
+  .latest { grid-template-columns: 7fr 5fr; align-items: end; }
+  .latest .intro { grid-area: 1 / 2; align-self: start; }
+  .latest .shot:nth-child(2) { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+  .latest .shot:last-child { grid-area: 2 / 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .latest .frame { transition: transform 0.6s var(--spring); }
+}
+
 /* Services: colour panels. The open one spreads its thumbnails like a hand of cards. */
 .services { padding: var(--gap) var(--edge) 0; }
 .deck { margin: clamp(28px, 4vw, 56px) 0 28px; display: grid; gap: 10px; }
